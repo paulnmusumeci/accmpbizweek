@@ -615,7 +615,7 @@ function renderKiosk(a){if(!H){a.innerHTML='<section class="card center thx"><di
  a.insertAdjacentHTML('beforeend','<div class="ks" id="ks"></div>');kStatus()}
 function kioskSync(){if(!H||step==='thanks')return;if(ksig()!==KSIG){if(!kbiz().some(function(b){return b.id===pick}))pick='';render()}}
 function cast(){if(!pick)return;KQ.push({dev:'k'+rnd(),biz:pick});qsave();pick='';step='thanks';thxMsg='';clearTimeout(idleT);render();confetti(40);flush()}
-function startThx(){clearTimeout(thxT);var n=4;(function t(){var nx=$('nx');if(!nx||step!=='thanks')return;if(n>0){nx.textContent='Next voter in '+n+'…';n--;thxT=setTimeout(t,1000)}else{nx.disabled=false;nx.textContent='Next vote →';nx.onclick=function(){step='pick';render()}}})()}
+function startThx(){clearTimeout(thxT);var n=0;(function t(){var nx=$('nx');if(!nx||step!=='thanks')return;if(n>0){nx.textContent='Next voter in '+n+'…';n--;thxT=setTimeout(t,1000)}else{nx.disabled=false;nx.textContent='Next vote →';nx.onclick=function(){step='pick';render()}}})()}
 function kIdle(){clearTimeout(idleT);if(view==='kiosk'&&step==='pick'&&pick)idleT=setTimeout(function(){if(step==='pick'&&pick){pick='';render()}},60000)}
 function kExit(){var p=prompt('Teacher passphrase to leave voting mode:');if(p&&p===pass){try{localStorage.removeItem('bw_kpass')}catch(e){}pass='';H=null;if(location.hash==='#host')route();else location.hash='#host'}}
 function qload(){try{return JSON.parse(localStorage.getItem('bw_q'))||[]}catch(e){return[]}}
